@@ -1,0 +1,57 @@
+# ServiceLevel: the intent for one service chain (KAN-11).
+# The controller watches these objects; Argo CD applies them from Git.
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: servicelevels.topic4.io
+spec:
+  group: topic4.io
+  scope: Namespaced
+  names:
+    kind: ServiceLevel
+    plural: servicelevels
+    singular: servicelevel
+    shortNames: [sl]
+  versions:
+    - name: v1
+      served: true
+      storage: true
+      additionalPrinterColumns:
+        - name: Chain
+          type: string
+          jsonPath: .spec.chain
+        - name: Site
+          type: string
+          jsonPath: .spec.site
+        - name: Target-ms
+          type: integer
+          jsonPath: .spec.latencyTargetMs
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              required: [chain, site, latencyTargetMs]
+              properties:
+                chain:
+                  type: string
+                  description: Chain name, e.g. thermo-edgeA-1 (see docs/conventions.md)
+                site:
+                  type: string
+                  enum: [edgeA, edgeB, fog, cloud]
+                  description: Site where the primary copy runs
+                latencyTargetMs:
+                  type: integer
+                  minimum: 1
+                  description: End-to-end latency target in milliseconds
+                backupSites:
+                  type: array
+                  items:
+                    type: string
+                    enum: [edgeA, edgeB, fog, cloud]
+                  description: Sites holding backup copies, in order of preference
+                priority:
+                  type: integer
+                  minimum: 0
+                  description: Higher means repaired first when several chains violate at once

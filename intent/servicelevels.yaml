@@ -1,0 +1,45 @@
+# Latency targets, one per chain (KAN-11). Example values: adjust to what the
+# chains reach with no fault, plus a margin.
+apiVersion: topic4.io/v1
+kind: ServiceLevel
+metadata:
+  name: thermo-edgea-1
+spec:
+  chain: thermo-edgeA-1
+  site: edgeA
+  latencyTargetMs: 20
+  backupSites: [fog, cloud]
+  priority: 1
+---
+apiVersion: topic4.io/v1
+kind: ServiceLevel
+metadata:
+  name: thermo-edgea-2
+spec:
+  chain: thermo-edgeA-2
+  site: edgeA
+  latencyTargetMs: 20
+  backupSites: [fog, cloud]
+  priority: 0
+---
+apiVersion: topic4.io/v1
+kind: ServiceLevel
+metadata:
+  name: thermo-edgeb-1
+spec:
+  chain: thermo-edgeB-1
+  site: edgeB
+  latencyTargetMs: 20
+  backupSites: [fog, cloud]
+  priority: 1
+---
+apiVersion: topic4.io/v1
+kind: ServiceLevel
+metadata:
+  name: thermo-edgeb-2
+spec:
+  chain: thermo-edgeB-2
+  site: edgeB
+  latencyTargetMs: 20
+  backupSites: [fog, cloud]
+  priority: 0

@@ -1,0 +1,33 @@
+# containerlab runtime folders
+clab-*/
+.*.clab.yml.bak
+
+# Kubernetes credentials
+kubeconfig*
+*.kubeconfig
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Large raw experiment exports (keep summaries and figures in Git)
+results/**/raw/*.tsdb
+results/**/raw/*.tar.gz
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# Secrets
+.env
+*.pem
+*.key

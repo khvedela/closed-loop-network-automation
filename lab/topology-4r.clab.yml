@@ -1,0 +1,41 @@
+# Minimum version of the backbone: 4 SR Linux routers (KAN-7).
+#   r1 = edge A router, r5 = edge B router, r2 = core, r4 = cloud router.
+# Starting point only: compare with srl-labs/srl-telemetry-lab and adjust.
+#
+# Deploy:  sudo containerlab deploy -t lab/topology-4r.clab.yml
+# Destroy: sudo containerlab destroy -t lab/topology-4r.clab.yml --cleanup
+
+name: cl4
+
+mgmt:
+  network: cl4-mgmt
+  ipv4-subnet: 172.20.20.0/24
+
+topology:
+  kinds:
+    nokia_srlinux:
+      # Pin a fixed version once the lab works, so it rebuilds identically.
+      image: ghcr.io/nokia/srlinux:latest
+
+  nodes:
+    r1:
+      kind: nokia_srlinux
+      labels: {site: edgeA}
+    r2:
+      kind: nokia_srlinux
+      labels: {role: core}
+    r4:
+      kind: nokia_srlinux
+      labels: {site: cloud}
+    r5:
+      kind: nokia_srlinux
+      labels: {site: edgeB}
+
+  # A ring plus one cross link, so every pair of sites has two paths and a
+  # link fault can be repaired by rerouting.
+  links:
+    - endpoints: ["r1:e1-1", "r2:e1-1"]
+    - endpoints: ["r2:e1-2", "r5:e1-1"]
+    - endpoints: ["r5:e1-2", "r4:e1-1"]
+    - endpoints: ["r4:e1-2", "r1:e1-2"]
+    - endpoints: ["r2:e1-3", "r4:e1-3"]
