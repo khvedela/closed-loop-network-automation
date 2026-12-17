@@ -6,7 +6,7 @@ include versions.env
 
 SHELL := /usr/bin/env bash
 .DEFAULT_GOAL := help
-.PHONY: help doctor tools cluster addons verify lab lab-down up status down lint
+.PHONY: help doctor tools cluster addons verify argocd lab lab-down up status down lint
 
 help: ## List the targets
 	@echo "Usage: make <target>"
@@ -28,6 +28,11 @@ addons: ## Install metrics-server, Chaos Mesh, Argo CD and the latency targets
 
 verify: ## Check site labels, pod placement and latency targets
 	@cluster/verify-cluster.sh
+
+argocd: ## Open the Argo CD web UI at https://<vm>.orb.local:8080 (Ctrl-C to stop)
+	@echo "user: admin   password: $$(kubectl --context kind-$(CLUSTER_NAME) -n argocd get secret argocd-initial-admin-secret -o jsonpath='{.data.password}' | base64 -d)"
+	@echo "open https://$$(hostname).orb.local:8080 (Mac with OrbStack) or https://localhost:8080; accept the self-signed certificate"
+	@kubectl --context kind-$(CLUSTER_NAME) -n argocd port-forward --address 0.0.0.0 svc/argocd-server 8080:443
 
 lab: ## Deploy the router backbone and set link delays (KAN-7)
 	@lab/deploy.sh
