@@ -64,6 +64,7 @@ make up
 | Command | When |
 | --- | --- |
 | `make status` | See what is running |
+| `make argocd` | Open the Argo CD web UI; prints the login and the address |
 | `make verify` | After any change to the cluster |
 | `make lab-down`, `make lab` | Rebuild the backbone from scratch |
 | `make down` | Remove everything; `make up` brings it back identically |
