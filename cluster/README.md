@@ -22,6 +22,7 @@ It installs kind and kubectl if missing, creates the cluster `sites` from `kind-
 | --- | --- |
 | `kind-sites.yaml` | Cluster definition: 4 workers labelled `site=edgeA|edgeB|fog|cloud` |
 | `create-cluster.sh` | Installs tools if missing, creates and checks the cluster |
+| `install-addons.sh` | metrics-server, Chaos Mesh, Argo CD, and the intent (latency targets) |
 
 ## To add
 
