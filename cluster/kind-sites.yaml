@@ -1,14 +1,14 @@
 # Kubernetes cluster for the four sites (KAN-8).
 # One control plane plus one worker per site. Each worker carries the label
-# site=<edgeA|edgeB|fog|cloud> (see docs/conventions.md).
+# site=<edgeA|edgeB|fog|cloud> (see docs/conventions.md). Worker order matters:
+# it must match SITES in scripts/lib.sh.
 #
-# Create: cluster/create-cluster.sh   (or: kind create cluster --config cluster/kind-sites.yaml)
+# Created by: make cluster   (the cluster name comes from versions.env)
 kind: Cluster
 apiVersion: kind.x-k8s.io/v1alpha4
-name: sites
 networking:
-  # Defaults kept for now. KAN-9 may change these when the sites are routed
-  # through the backbone routers.
+  # kind defaults, written out so KAN-9 can change them in one place when the
+  # sites are routed through the backbone routers.
   podSubnet: 10.244.0.0/16
   serviceSubnet: 10.96.0.0/12
 nodes:

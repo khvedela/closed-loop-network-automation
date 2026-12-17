@@ -2,8 +2,9 @@
 #   r1 = edge A router, r5 = edge B router, r2 = core, r4 = cloud router.
 # Starting point only: compare with srl-labs/srl-telemetry-lab and adjust.
 #
-# Deploy:  sudo containerlab deploy -t lab/topology-4r.clab.yml
-# Destroy: sudo containerlab destroy -t lab/topology-4r.clab.yml --cleanup
+# Deploy:  make lab        Destroy: make lab-down
+# The image version comes from SRLINUX_IMAGE in versions.env; the value after
+# := is used when the file is deployed by hand without it.
 
 name: cl4
 
@@ -14,8 +15,7 @@ mgmt:
 topology:
   kinds:
     nokia_srlinux:
-      # Pin a fixed version once the lab works, so it rebuilds identically.
-      image: ghcr.io/nokia/srlinux:latest
+      image: ${SRLINUX_IMAGE:=ghcr.io/nokia/srlinux:24.10.1}
 
   nodes:
     r1:
