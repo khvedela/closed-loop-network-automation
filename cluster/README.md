@@ -28,7 +28,6 @@ It installs kind and kubectl if missing, creates the cluster `sites` from `kind-
 
 | File | Purpose |
 | --- | --- |
-| `addons/` | metrics-server, Chaos Mesh, Argo CD installs |
 | `wiring/` | KAN-9: attach each site's nodes to its router and add the routes |
 
 ## Done when
