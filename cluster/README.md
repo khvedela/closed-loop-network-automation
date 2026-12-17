@@ -4,11 +4,29 @@ Owner: David. Jira: KAN-8 (cluster), KAN-9 (connect sites to routers, with Luka)
 
 One Kubernetes cluster on the lab host. Each site is a set of nodes labelled `site=edgeA|edgeB|fog|cloud` (see [conventions](../docs/conventions.md)).
 
+## Create the cluster (KAN-8)
+
+Inside the Linux VM (OrbStack machine `clab`), from the repo root:
+
+```bash
+cluster/create-cluster.sh
+```
+
+It installs kind and kubectl if missing, creates the cluster `sites` from `kind-sites.yaml` (1 control plane, 1 worker per site), labels the workers, and checks that a pod pinned to each site lands there. Delete with `kind delete cluster --name sites`.
+
+**Why kind:** it runs Kubernetes nodes as Docker containers in the same Docker as the containerlab routers, which makes KAN-9 (wiring sites to routers) possible on one machine.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `kind-sites.yaml` | Cluster definition: 4 workers labelled `site=edgeA|edgeB|fog|cloud` |
+| `create-cluster.sh` | Installs tools if missing, creates and checks the cluster |
+
 ## To add
 
 | File | Purpose |
 | --- | --- |
-| `create-cluster.sh` | Creates the cluster (kind, k3d or kubeadm: say which and why) and labels the nodes |
 | `addons/` | metrics-server, Chaos Mesh, Argo CD installs |
 | `wiring/` | KAN-9: attach each site's nodes to its router and add the routes |
 
