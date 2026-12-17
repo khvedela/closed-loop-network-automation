@@ -39,15 +39,29 @@ A controller keeps AI service chains (the thermostat services of the homes) with
 | [`results/`](results/) | Raw data and figures, one folder per experiment | KAN-24 to KAN-29 | Both |
 | [`docs/`](docs/) | Conventions, design notes, report material | KAN-30 | Both |
 
-## Getting started
+## Quick start
 
-1. Read [docs/conventions.md](docs/conventions.md) together and settle the open questions in it.
-2. Luka: bring up the 4-router lab in [`lab/`](lab/) (KAN-7).
-3. David: create the cluster in [`cluster/`](cluster/) (KAN-8).
-4. Together: connect the sites to the routers (KAN-9). This is the riskiest step; do it early.
+The environment runs in one Linux VM (on a Mac: OrbStack). Full guide, requirements and troubleshooting: **[docs/setup.md](docs/setup.md)**.
+
+```bash
+git clone https://github.com/khvedela/closed-loop-network-automation
+cd closed-loop-network-automation
+make doctor     # what is installed, what is missing
+make up         # cluster + add-ons + router backbone, then checks
+make            # list all commands
+```
+
+Every version is pinned in [`versions.env`](versions.env), and every step is safe to re-run, so any machine that follows the guide builds the same environment. `make down` removes everything; `make up` brings it back.
+
+| Folder | Status |
+| --- | --- |
+| `cluster/` | Cluster, add-ons and checks scripted (KAN-8) |
+| `lab/` | 4-router topology and delays scripted; router configs to add (KAN-7) |
+| everything else | Planned; see each folder's README |
 
 ## Working rules
 
 - Small commits, merged often. A branch per Jira ticket, named after it, e.g. `KAN-7-backbone`.
 - Put the Jira key in commit messages (`KAN-7: add 4-router topology`) so Jira links them.
-- Nothing is configured by hand without being written down here: the lab must be rebuildable from this repo.
+- Nothing is configured by hand without being scripted here: the environment must be rebuildable from this repo with `make up`.
+- Run `make lint` before pushing; CI runs the same checks on every push.

@@ -1,0 +1,19 @@
+name: lint
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install linters
+        run: pip install shellcheck-py yamllint
+      - name: Shell scripts
+        run: shellcheck -x -P SCRIPTDIR scripts/*.sh cluster/*.sh lab/*.sh
+      - name: YAML
+        run: yamllint -s .
+      - name: Makefile parses
+        run: make -n up >/dev/null
